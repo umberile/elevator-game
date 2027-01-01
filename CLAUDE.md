@@ -1,6 +1,8 @@
 # The Shaft
 
-A roguelike for Asmongold's AI Game Jam. The player runs the only elevator in a megastructure, and what they carry between floors changes the small society on each one. `ROADMAP.md` holds the plan, limits and dates. `PROGRESS.md` holds the current state and the "Waiting on me" list. Read both before starting.
+A first-person roguelike for Asmongold's AI Game Jam. The player stands in and runs the only elevator in a megastructure, and what they carry between floors changes the small society on each one. `ROADMAP.md` holds the plan, limits and dates. `PROGRESS.md` holds the current state and the "Waiting on me" list. Read both before starting.
+
+**The game is first person, drawn with Three.js.** The owner asked for this on Jan 1, 2027. It replaces the cross-section art and PixiJS, so if the scheduled task's text still mentions those, follow this file.
 
 ## Commands
 
@@ -11,11 +13,11 @@ A roguelike for Asmongold's AI Game Jam. The player runs the only elevator in a 
 
 ## Structure
 
-- `src/sim/`: the game rules. Pure functions over plain data: `step(state, command)` returns a new state. No Pixi, DOM, clock or `Math.random` here, and a test enforces that. Random numbers come from `rng.ts`, with the generator's state kept inside `RunState`.
-- `src/view/`: PixiJS drawing. Reads the state and never changes it.
-- `src/main.ts`: turns input into commands and holds the command history.
+- `src/sim/`: the game rules. Pure functions over plain data: `step(state, command)` returns a new state. No Three.js, DOM, clock or `Math.random` here, and a test enforces that. Random numbers come from `rng.ts`, with the generator's state kept inside `RunState`.
+- `src/view/`: Three.js drawing. Reads the state and never changes it. `world.ts` is the camera, walking, aiming and rides; `car.ts` the elevator and its button panel; `floor.ts` builds a room from a floor's state; `props.ts` has the shared low-poly pieces, so everything keeps one look.
+- `src/main.ts`: turns input into commands, runs the HUD, and holds the command history.
 - `test/`: Node's built-in test runner, running the TypeScript directly. Imports need the `.ts` extension, and syntax that can't be stripped (enums, constructor parameter properties) isn't allowed.
-- `tools/`: build and smoke test.
+- `tools/`: build, smoke test, and two balance tools. `node tools/balance.mjs` plays 500 seeds with simple bots. `node tools/search.mjs <first seed> <count>` looks for the best possible run on each seed; add `--commands` to print it. After a rule change breaks `test/fixtures/win-seed-42.json`, regenerate it with that.
 
 A run is fully described by its seed and its list of commands, so any bug can be reproduced with `replay(seed, commands)`. In the browser, `?seed=42` picks the seed, and `shaft.state()` and `shaft.history()` in the console show the run.
 

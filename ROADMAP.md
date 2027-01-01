@@ -1,6 +1,6 @@
 # The Shaft: Roadmap
 
-A roguelike for Asmongold's AI Game Jam. You run the only elevator in a megastructure thousands of floors deep. Each floor is a small society, and what you carry between them changes it.
+A first-person roguelike for Asmongold's AI Game Jam. You run the only elevator in a megastructure thousands of floors deep. Each floor is a small society, and what you carry between them changes it.
 
 ## How to use this file
 
@@ -30,11 +30,12 @@ A roguelike for Asmongold's AI Game Jam. You run the only elevator in a megastru
 
 ## Phase 1: Is it fun? (Jan 1-4)
 
-- [x] Project setup: TypeScript, PixiJS, tests, build to a ZIP
+- [x] Project setup: TypeScript, Three.js, tests, build to a ZIP
 - [x] Seeded simulation, separate from drawing
-- [ ] Elevator, power and cargo
-- [ ] Three floors that affect each other, as plain boxes and text
-- [ ] Revisiting a floor shows what changed
+- [x] Elevator, power and cargo
+- [x] First-person view: walk the car and the floors, and use things by looking at them
+- [x] Three floors that affect each other, as simple low-poly rooms
+- [x] Revisiting a floor shows what changed
 - [ ] **(me)** Playtest and decide: continue, rework or drop
 
 **Gate:** add no more floors until the owner says to continue.

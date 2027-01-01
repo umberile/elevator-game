@@ -14,13 +14,14 @@
     "smoke": "node tools/smoke.mjs",
     "check": "npm run typecheck && npm test && npm run build"
   },
-  "dependencies": {
-    "pixi.js": "^8.24.0"
-  },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
   }
 }
