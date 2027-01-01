@@ -30,8 +30,8 @@ A roguelike for Asmongold's AI Game Jam. You run the only elevator in a megastru
 
 ## Phase 1: Is it fun? (Jan 1-4)
 
-- [ ] Project setup: TypeScript, PixiJS, tests, build to a ZIP
-- [ ] Seeded simulation, separate from drawing
+- [x] Project setup: TypeScript, PixiJS, tests, build to a ZIP
+- [x] Seeded simulation, separate from drawing
 - [ ] Elevator, power and cargo
 - [ ] Three floors that affect each other, as plain boxes and text
 - [ ] Revisiting a floor shows what changed

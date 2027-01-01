@@ -1,0 +1,26 @@
+{
+  "name": "the-shaft",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node tools/build.mjs --serve",
+    "typecheck": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "node tools/build.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "typescript": "^7.1.2"
+  }
+}
