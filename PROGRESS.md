@@ -1,5 +1,9 @@
 # Progress
 
+## ABANDONED
+
+The owner said on Jan 2, 2027 to consider this project abandoned. Scheduled runs: build nothing, commit nothing, push nothing, and end the run. Only a new message from the owner restarts the work.
+
 ## Now
 
 - **Phase 1: Is it fun?** Due Jan 4, 2027. Everything except the owner's verdict is built.
