@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Shaft</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #07080a; color: #e8e2d0; font: 16px/1.4 monospace; }
+      canvas { display: block; }
+      [hidden] { display: none !important; }
+      .hud { position: fixed; pointer-events: none; text-shadow: 0 1px 3px #000; }
+      #cross { left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #e8e2d088; }
+      #cross.on { background: #f2b134; transform: scale(1.8); }
+      #prompt { left: 0; right: 0; top: calc(50% + 28px); text-align: center; font-size: 20px; font-weight: bold; color: #f2b134; }
+      #prompt.no { color: #a5a9b0; }
+      #top { left: 24px; top: 18px; font-size: 20px; }
+      #power { color: #f2b134; font-weight: bold; }
+      #power.low { color: #ff5a45; }
+      #log { left: 24px; top: 88px; width: min(320px, 30vw); font-size: 14px; }
+      #log p { margin: 0 0 6px; padding: 4px 10px; background: #07080acc; border-left: 3px solid #59616d; }
+      #log p.news { border-color: #f2b134; }
+      #cargo { left: 0; right: 0; bottom: 20px; display: flex; gap: 8px; justify-content: center; align-items: end; }
+      #cargo span { width: 170px; box-sizing: border-box; padding: 8px; text-align: center; font-size: 14px; background: #07080acc; border: 1px solid #59616d; }
+      #cargo .none { color: #8a8f98; border-style: dashed; }
+      #cargo .food { border-color: #c98a4c; } #cargo .person { border-color: #d8a47f; }
+      #cargo .weapon { border-color: #c4ccd6; } #cargo .rumor { border-color: #7fd6e8; }
+      .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #07080ad0; padding: 24px; }
+      .screen h1 { font-size: 48px; margin: 0 0 16px; color: #f2b134; }
+      .screen p { max-width: 680px; margin: 0 0 12px; font-size: 18px; }
+      .screen .keys { white-space: pre-wrap; margin-top: 16px; color: #b9b4a4; }
+      #start { cursor: pointer; }
+      #end { pointer-events: none; }
+    </style>
+    <!-- A classic script, not a module: browsers refuse modules when index.html is opened straight from an unzipped folder. -->
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <div class="hud" id="cross"></div>
+    <div class="hud" id="prompt"></div>
+    <div class="hud" id="top"><div id="power"></div><div id="where"></div></div>
+    <div class="hud" id="log"></div>
+    <div class="hud" id="cargo"></div>
+    <div class="screen" id="end" hidden></div>
+    <div class="screen" id="start">
+      <h1>THE SHAFT</h1>
+      <p>You run the only elevator. Everything these floors have, you brought. Everything they lack, you didn't.</p>
+      <p>Fill the battery to reach the bottom. The Foundry gives power for food. Every stop costs 1, and everyone eats while you travel.</p>
+      <p class="keys">Mouse: look &nbsp; WASD: walk &nbsp; Click or E: use it</p>
+      <p class="keys">Click to start</p>
+    </div>
+  </body>
+</html>
